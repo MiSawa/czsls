@@ -1,4 +1,4 @@
-[![crates.io](https://img.shields.io/crates/v/rscls.svg)](https://crates.io/crates/rscls)
+[![crates.io](https://img.shields.io/crates/v/czsls.svg)](https://crates.io/crates/czsls)
 
 # czsls
 
