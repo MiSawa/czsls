@@ -59,6 +59,7 @@
           devshells.default = {
             packages = [
               pkgs.clang
+              pkgs.cargo-release
               # Nightly, because cargo scripts need `cargo -Zscript`.
               inputs'.fenix.packages.complete.toolchain
             ];
@@ -67,7 +68,7 @@
                 name = "release";
                 category = "development";
                 help = "release to crates.io";
-                command = ''nix shell 'nixpkgs#cargo-release' --command 'cargo' 'release' "$@"'';
+                command = ''cargo release "$@"'';
               }
             ];
           };

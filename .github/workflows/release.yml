@@ -1,0 +1,43 @@
+name: Release
+
+on:
+  workflow_dispatch:
+    inputs:
+      level:
+        description: Version component to bump
+        required: true
+        type: choice
+        options: [patch, minor, major]
+
+permissions:
+  contents: write
+  # For crates.io trusted publishing.
+  id-token: write
+
+concurrency:
+  group: release
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          ref: master
+          fetch-depth: 0
+      - uses: nixbuild/nix-quick-install-action@v30
+      # Shares the e2e job's cache, which holds the dev shell's toolchain.
+      - uses: nix-community/cache-nix-action@v6
+        with:
+          primary-key: nix-e2e-${{ runner.os }}-${{ hashFiles('flake.nix', 'flake.lock') }}
+          restore-prefixes-first-match: nix-e2e-${{ runner.os }}-
+          gc-max-store-size-linux: 4G
+      - run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+      - uses: rust-lang/crates-io-auth-action@v1
+        id: auth
+      - run: nix develop --command release "$LEVEL" --execute --no-confirm
+        env:
+          LEVEL: ${{ inputs.level }}
+          CARGO_REGISTRY_TOKEN: ${{ steps.auth.outputs.token }}
