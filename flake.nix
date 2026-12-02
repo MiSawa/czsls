@@ -36,11 +36,14 @@
           ...
         }:
         {
-          packages.default = pkgs.rustPlatform.buildRustPackage {
-            pname = "czsls";
-            inherit ((fromTOML (builtins.readFile ./Cargo.toml)).package) version;
-            src = ./.;
-            cargoLock.lockFile = ./Cargo.lock;
+          packages = rec {
+            default = czsls;
+            czsls = pkgs.rustPlatform.buildRustPackage {
+              pname = "czsls";
+              inherit ((fromTOML (builtins.readFile ./Cargo.toml)).package) version;
+              src = ./.;
+              cargoLock.lockFile = ./Cargo.lock;
+            };
           };
           checks.clippy = self'.packages.default.overrideAttrs (old: {
             pname = "czsls-clippy";
