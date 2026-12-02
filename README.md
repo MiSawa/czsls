@@ -2,7 +2,7 @@
 
 # czsls
 
-A [language server](https://microsoft.github.io/language-server-protocol/) for [cargo -Zscript](https://doc.rust-lang.org/nightly/cargo/reference/unstable.html#script)s.
+A [language server](https://microsoft.github.io/language-server-protocol/) for [cargo -Zscript](https://doc.rust-lang.org/nightly/cargo/reference/unstable.html#script)s, just until [rust-analyzer supports them officially](https://github.com/rust-lang/rust-analyzer/issues/15318).
 
 ## How it works
 
