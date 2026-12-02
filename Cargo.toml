@@ -1,0 +1,24 @@
+[package]
+name = "czsls"
+version = "0.1.0"
+edition = "2024"
+authors = ["mi_sawa <mi.sawa.1216+git@gmail.com>"]
+description = "A language server for cargo -Zscripts"
+license = "MIT OR Apache-2.0"
+repository = "https://github.com/MiSawa/czsls"
+readme = "README.md"
+include = ["/src", "/tests", "/README.md", "/LICENSE-*"]
+
+[dependencies]
+clap = { version = "4.6", features = ["derive", "env"] }
+clap-verbosity-flag = { version = "3.0", default-features = false, features = ["tracing"] }
+eyre = "0.6"
+lsp-server = "0.10"
+lsp-types = "0.97"
+serde_json = "1.0"
+tracing = "0.1"
+tracing-subscriber = "0.3"
+url = "2.5"
+
+[dev-dependencies]
+tempfile = "3.27"
