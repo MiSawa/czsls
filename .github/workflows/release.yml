@@ -25,7 +25,7 @@ jobs:
         with:
           ref: master
           fetch-depth: 0
-      - uses: nixbuild/nix-quick-install-action@v30
+      - uses: nixbuild/nix-quick-install-action@v35
       # Shares the e2e job's cache, which holds the dev shell's toolchain.
       - uses: nix-community/cache-nix-action@v6
         with:
