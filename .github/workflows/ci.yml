@@ -4,6 +4,8 @@ on:
   push:
     branches: [master]
   pull_request:
+  # For the pull request of deps-pr.yml, which starts no pull_request workflow
+  workflow_dispatch:
 
 permissions:
   contents: read
