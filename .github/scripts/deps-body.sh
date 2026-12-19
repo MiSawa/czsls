@@ -36,7 +36,7 @@ echo
 echo 'Semver-compatible updates only: a major version needs a change of Cargo.toml.'
 echo
 echo '```'
-python3 -I "$here/cargo-lock-diff.py" "$old/Cargo.lock" Cargo.lock
+python3 -I "$here/versions-diff.py" cargo "$old/Cargo.lock" Cargo.lock
 echo '```'
 echo
 
