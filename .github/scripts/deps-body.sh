@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # The body of the pull request of deps-pr.yml: what changed in the working tree against HEAD,
-# in flake.lock and in Cargo.lock, and the files.
+# in flake.lock, in the derivations czsls is built from and in Cargo.lock, and the files.
 # Usage: deps-body.sh <snapshot> <cooldown>   (in the root of the checkout, with the changes staged)
 set -euo pipefail
 
@@ -28,6 +28,17 @@ flake_revs='. as $lock | .nodes.root.inputs | to_entries[]
 join -t $'\t' -a 1 -a 2 -e '(none)' -o 0,1.2,2.2 \
   <(jq -r "$flake_revs" "$old/flake.lock" | sort) <(jq -r "$flake_revs" flake.lock | sort) |
   awk -F'\t' '$2 != $3 { print $1 ": " $2 " -> " $3 }'
+echo '```'
+echo
+
+echo '## Build closure of czsls'
+echo
+echo 'The versions of the derivations the package is built from, with sources, patches and crates left out.'
+echo
+echo '```'
+old_drv=$(nix eval --raw "git+file://$PWD?rev=$(git rev-parse HEAD)#packages.x86_64-linux.default.drvPath")
+new_drv=$(nix eval --raw .#packages.x86_64-linux.default.drvPath)
+python3 -I "$here/versions-diff.py" nix "$old_drv" "$new_drv"
 echo '```'
 echo
 
