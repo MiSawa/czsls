@@ -27,7 +27,7 @@ jobs:
           fetch-depth: 0
       - uses: nixbuild/nix-quick-install-action@v35
       # Shares the e2e job's cache, which holds the dev shell's toolchain.
-      - uses: nix-community/cache-nix-action@v6
+      - uses: nix-community/cache-nix-action@v7
         with:
           primary-key: nix-e2e-${{ runner.os }}-${{ hashFiles('flake.nix', 'flake.lock') }}
           restore-prefixes-first-match: nix-e2e-${{ runner.os }}-
